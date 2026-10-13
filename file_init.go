@@ -51,6 +51,7 @@ func (file *File) init() (err error) {
 		if _, err = io.ReadFull(file.file, sector_data); err != nil {
 			return
 		}
+
 		// Decrypt sector data
 		if file.has_flag(info.FileEncrypted) {
 			crypto.Decrypt(file.decryption_key-1, sector_data)
@@ -69,5 +70,6 @@ func (file *File) init() (err error) {
 			uint32(file.compressed_size),
 		}
 	}
+
 	return
 }

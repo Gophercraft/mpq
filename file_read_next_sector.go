@@ -27,7 +27,7 @@ func (file *File) read_next_sector() (sector io.Reader, err error) {
 	// calculate the length to hold a sector
 	sector_length := file.sector_offsets[file.sector_index+1] - file.sector_offsets[file.sector_index]
 	if uint64(sector_length) > file.size {
-		err = fmt.Errorf("mpq: calculated sector offset is far too large to be safely read: %d", sector_length)
+		err = fmt.Errorf("mpq: calculated a sector length that's far too large to be safely read. file flags = %s, sector length = %d", file.flags, sector_length)
 		return
 	}
 

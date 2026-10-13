@@ -54,7 +54,7 @@ func (archive *Archive) Open(name string) (file *File, err error) {
 
 	// Fix decryption key
 	if file.has_flag(info.FileEncrypted) && file.has_flag(info.FileFixKey) {
-		file.decryption_key = (file.decryption_key + block_table_entry.Position) ^ block_table_entry.BlockSize
+		file.decryption_key = (file.decryption_key + block_table_entry.Position) ^ block_table_entry.FileSize
 	}
 
 	err = file.init()

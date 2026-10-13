@@ -12,7 +12,7 @@ const (
 	FileImplode      FileFlag = 0x00000100 // Implode method (By PKWARE Data Compression Library)
 	FileCompress     FileFlag = 0x00000200 // Compress methods (By multiple methods)
 	FileEncrypted    FileFlag = 0x00010000 // Indicates an encrypted file
-	FileKey_v2       FileFlag = 0x00020000 // Indicates an encrypted file with key v2
+	FileFixKey       FileFlag = 0x00020000 // Obsolete, do not use
 	FilePatchFile    FileFlag = 0x00100000 // The file is a patch file. Raw file data begin with TPatchInfo structure
 	FileSingleUnit   FileFlag = 0x01000000 // File is stored as a single unit, rather than split into sectors (Thx, Quantam)
 	FileDeleteMarker FileFlag = 0x02000000 // File is a deletion marker. Used in MPQ patches, indicating that the file no longer exists.
@@ -20,7 +20,6 @@ const (
 	FileSignature    FileFlag = 0x10000000 // Present on STANDARD.SNP\(signature). The only occurence ever observed
 	FileExists       FileFlag = 0x80000000 // Set if file exists, reset when the file was deleted
 	FileCompressMask FileFlag = 0x0000FF00 // Mask for a file being compressed
-	FileFixKey       FileFlag = 0x00020000 // Obsolete, do not use
 )
 
 func (flag FileFlag) String() string {
@@ -34,8 +33,8 @@ func (flag FileFlag) String() string {
 	if flag&FileEncrypted != 0 {
 		readout = append(readout, "an encrypted file")
 	}
-	if flag&FileKey_v2 != 0 {
-		readout = append(readout, "an encrypted file (v2)")
+	if flag&FileFixKey != 0 {
+		readout = append(readout, "fix key (DEPRECATED!)")
 	}
 	if flag&FilePatchFile != 0 {
 		readout = append(readout, "a patch file")
@@ -54,9 +53,6 @@ func (flag FileFlag) String() string {
 	}
 	if flag&FileExists != 0 {
 		readout = append(readout, "file exists (?)")
-	}
-	if flag&FileFixKey != 0 {
-		readout = append(readout, "fix key (DEPRECATED!)")
 	}
 	return strings.Join(readout, ", ")
 }
