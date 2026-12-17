@@ -15,6 +15,7 @@ var read_cmd = &cobra.Command{
 }
 
 func init() {
+	add_set_commands(read_cmd)
 	root_cmd.AddCommand(read_cmd)
 }
 
