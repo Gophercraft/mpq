@@ -36,7 +36,7 @@ func open_set(cmd *cobra.Command, args []string) (set *mpq.Set) {
 		working_directory, err := cmd.Flags().GetString("data-directory")
 		if err != nil {
 			fmt.Println(err)
-			os.Exit(0)
+			os.Exit(1)
 		}
 		working_directory = filepath.Clean(working_directory)
 		if err = os.Chdir(working_directory); err != nil {

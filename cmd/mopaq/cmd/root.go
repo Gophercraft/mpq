@@ -21,7 +21,3 @@ func Execute() {
 		os.Exit(1)
 	}
 }
-
-func init() {
-	root_cmd.Flags().BoolP("toggle", "t", false, "Help message for toggle")
-}
